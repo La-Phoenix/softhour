@@ -1,0 +1,15 @@
+type P = { size?: number };
+const base = (size = 20) => ({ width: size, height: size, viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: 1.7, strokeLinecap: "round" as const, strokeLinejoin: "round" as const, "aria-hidden": true });
+export const Bag = ({ size }: P) => <svg {...base(size)}><path d="M5 8h14l-1 12H6L5 8z" /><path d="M9 8a3 3 0 0 1 6 0" /></svg>;
+export const Home = ({ size }: P) => <svg {...base(size)}><path d="M4 11l8-7 8 7v9H4z" /><path d="M10 20v-6h4v6" /></svg>;
+export const Grid = ({ size }: P) => <svg {...base(size)}><rect x="4" y="4" width="6.500" height="6.500" rx="1.500" /><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500" /><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500" /><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500" /></svg>;
+export const Truck = ({ size }: P) => <svg {...base(size)}><path d="M3 6h11v10H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17.500" r="1.800" /><circle cx="17" cy="17.500" r="1.800" /></svg>;
+export const Menu = ({ size }: P) => <svg {...base(size)}><path d="M4 8h16M4 16h10" /></svg>;
+export const Close = ({ size }: P) => <svg {...base(size)}><path d="M6 6l12 12M18 6L6 18" /></svg>;
+export const Sun = ({ size }: P) => <svg {...base(size)}><circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400" /></svg>;
+export const Moon = ({ size }: P) => <svg {...base(size)}><path d="M20 14.500A8 8 0 1 1 9.500 4a6.500 6.500 0 0 0 10.500 10.500z" /></svg>;
+export const Auto = ({ size }: P) => <svg {...base(size)}><circle cx="12" cy="12" r="8" /><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor" /></svg>;
+export const Check = ({ size }: P) => <svg {...base(size)} strokeWidth={2.200}><path d="M5 12.500l4.500 4.500L19 7.500" /></svg>;
+export const WhatsApp = ({ size }: P) => <svg {...base(size)}><path d="M4 20l1.300-4.200A8 8 0 1 1 8.400 19z" /><path d="M9 9c0 3 3 6 6 6l1.200-1.400-2-1-1 .6c-1-.4-2-1.400-2.400-2.400l.6-1-1-2z" /></svg>;
+export const Play = ({ size }: P) => <svg {...base(size)} fill="currentColor" stroke="none"><path d="M8 5v14l11-7z" /></svg>;
+export const Share = ({ size }: P) => <svg {...base(size)}><path d="M12 15V4M8 8l4-4 4 4M6 12v8h12v-8" /></svg>;
