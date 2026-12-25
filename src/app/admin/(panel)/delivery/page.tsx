@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { listZones, getSettings } from "@/lib/catalog";
+import { listZones, getSettings, listPublished } from "@/lib/catalog";
+import { FeeCalculator } from "./FeeCalculator";
 import { addZone, deleteZone, saveSettings, saveZone } from "../../actions";
 
 export const metadata: Metadata = { title: "Delivery" };
 
 export default async function Delivery({ searchParams }: { searchParams: Promise<{ msg?: string }> }) {
-  const [{ msg }, zones, s] = await Promise.all([searchParams, listZones(), getSettings()]);
+  const [{ msg }, zones, s, live] = await Promise.all([searchParams, listZones(), getSettings(), listPublished()]);
+  const avg = live.length ? Math.round(live.reduce((n, p) => n + p.priceKobo, 0) / live.length / 100) : 10000; // a typical item, from your own prices
   return (
     <div className="pg" style={{ maxWidth: 760 }}>
       <h1 className="h">Delivery</h1><p style={{ color: "var(--muted)", marginTop: -8 }}>Set what each area costs. Customers see these at checkout.</p>
@@ -25,6 +27,7 @@ export default async function Delivery({ searchParams }: { searchParams: Promise
         <div style={{ flex: "1 1 110px" }}><label className="lab" htmlFor="nf">Fee (₦)</label><input id="nf" name="fee" className="inp" inputMode="decimal" placeholder="4500" /></div>
         <button className="abtn solid">Add area</button>
       </form>
+      <FeeCalculator zones={zones.filter((z) => z.active).map((z) => ({ id: z.id, name: z.name, feeKobo: z.feeKobo }))} defaultItemNaira={avg} />
       <h2 className="h" style={{ fontSize: 24 }}>Store details</h2>
       <form action={saveSettings} className="cardx" style={{ display: "grid", gap: 14 }}>
         <div><label className="lab" htmlFor="pk">Pickup address</label><input id="pk" name="pickupAddress" className="inp" defaultValue={s.pickupAddress} /></div>

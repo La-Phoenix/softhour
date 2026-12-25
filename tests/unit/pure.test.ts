@@ -97,3 +97,19 @@ describe("stock wording", () => {
     expect(stockNote(6)).toBe("In stock"); expect(stockNote(40)).not.toMatch(/\d/); expect(stockNote(3)).not.toMatch(/one of a kind/);
   });
 });
+
+import { breakdown, paystackFeeKobo } from "@/lib/fees";
+describe("paystack fee estimate", () => {
+  it("matches the published local rate: 1.5% + ₦100, ₦100 waived under ₦2,500, capped at ₦2,000", () => {
+    expect(paystackFeeKobo(200_000)).toBe(3_000);      // ₦2,000 → ₦30
+    expect(paystackFeeKobo(249_900)).toBe(3_749);      // just under the waiver line
+    expect(paystackFeeKobo(250_000)).toBe(13_750);     // ₦2,500 → ₦37.50 + ₦100
+    expect(paystackFeeKobo(800_000)).toBe(22_000);     // ₦8,000 → ₦220
+    expect(paystackFeeKobo(1_750_000)).toBe(36_250);   // ₦17,500 → ₦362.50
+    expect(paystackFeeKobo(50_000_000)).toBe(200_000); // capped
+    expect(paystackFeeKobo(0)).toBe(0); expect(paystackFeeKobo(-5)).toBe(0);
+  });
+  it("breaks an order down", () => {
+    const b = breakdown(1_450_000, 200_000); expect(b.total).toBe(1_650_000); expect(b.fee + b.net).toBe(b.total); expect(b.leftForDelivery).toBe(b.net - 1_450_000);
+  });
+});
