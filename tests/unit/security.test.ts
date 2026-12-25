@@ -42,3 +42,13 @@ describe("cloudinary upload signature", () => {
   });
   it("changes when any signed value changes", () => expect(cloudinarySignature({ a: 1 }, "s")).not.toBe(cloudinarySignature({ a: 2 }, "s")));
 });
+
+describe("admin hash from env", () => {
+  it("still works when the stored hash was pasted with quotes or spaces", async () => {
+    const { hashPassword, checkAdminPassword } = await import("@/lib/password");
+    const h = hashPassword("correct horse"); const old = process.env.ADMIN_PASSWORD_HASH;
+    try {
+      for (const v of [h, `'${h}'`, `"${h}"`, `  ${h} `]) { process.env.ADMIN_PASSWORD_HASH = v; expect(checkAdminPassword("correct horse")).toBe(true); expect(checkAdminPassword("wrong")).toBe(false); }
+    } finally { if (old === undefined) delete process.env.ADMIN_PASSWORD_HASH; else process.env.ADMIN_PASSWORD_HASH = old; }
+  });
+});

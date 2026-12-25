@@ -12,7 +12,8 @@ export function verifyPassword(password: string, stored: string): boolean {
 }
 /** In development only, a missing ADMIN_PASSWORD_HASH falls back to a known password so the app runs out of the box. */
 export function checkAdminPassword(password: string): boolean {
-  const stored = process.env.ADMIN_PASSWORD_HASH;
+  // Tolerate quotes/spaces pasted around the hash (quotes are only for local .env files, not Vercel's form).
+  const stored = process.env.ADMIN_PASSWORD_HASH?.trim().replace(/^(["'])(.*)\1$/, "$2").trim();
   if (stored) return verifyPassword(password, stored);
   if (process.env.NODE_ENV !== "production") return password === "softhour-dev";
   return false;
