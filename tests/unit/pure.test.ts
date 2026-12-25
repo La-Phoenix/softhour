@@ -88,3 +88,12 @@ describe("rate limit", () => {
     expect(rateLimit(k, 3, 1000, 5000)).toBe(true);
   });
 });
+
+import { stockNote, stockTag } from "@/lib/stock";
+describe("stock wording", () => {
+  it("shows exact counts only when low and never claims 'one of a kind' for several", () => {
+    expect([0, 1, 2, 5, 6, 40].map(stockTag)).toEqual(["Sold out", "Last one", "Low stock", "Low stock", null, null]);
+    expect([1, 3, 5].map(stockNote)).toEqual(["Only one left", "Only 3 left", "Only 5 left"]);
+    expect(stockNote(6)).toBe("In stock"); expect(stockNote(40)).not.toMatch(/\d/); expect(stockNote(3)).not.toMatch(/one of a kind/);
+  });
+});

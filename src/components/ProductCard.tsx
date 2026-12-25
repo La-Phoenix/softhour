@@ -2,12 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Product } from "@/lib/schema";
 import { formatNaira } from "@/lib/money";
+import { stockTag } from "@/lib/stock";
 
 export const isBrandArt = (src: string) => src.startsWith("/brand/");
-export function stockTag(p: Pick<Product, "stock">) { return p.stock <= 0 ? "Sold out" : p.stock === 1 ? "Last one" : null; }
 
 export function ProductCard({ p, priority = false }: { p: Product; priority?: boolean }) {
-  const tag = stockTag(p);
+  const tag = stockTag(p.stock);
   return (
     <Link href={`/product/${p.slug}`} className={"card" + (p.stock <= 0 ? " soldout" : "")} data-testid="product-card">
       <div className="arch">

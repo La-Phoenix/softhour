@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { useCart } from "./Providers";
 import { formatNaira } from "@/lib/money";
 import { whatsappLink } from "@/lib/phone";
+import { stockNote } from "@/lib/stock";
 import { WhatsApp } from "./icons";
 
 type P = { id: string; slug: string; name: string; image: string; priceKobo: number; stock: number; sizes: string[] };
@@ -22,7 +23,7 @@ export function BuyBox({ p, whatsapp }: { p: P; whatsapp: string }) {
   const ask = whatsappLink(`Hi Soft Hour! I'm interested in the ${p.name}${size ? ` (size ${size})` : ""}. Is it available?`, whatsapp);
   return (
     <div>
-      <p className="muted" style={{ margin: "0 0 22px", fontSize: 14 }} data-testid="stock-note">{sold ? "Sold out. Thrift pieces are one of a kind." : p.stock === 1 ? "Only one left" : "Thrifted · one of a kind"}</p>
+      <p className="muted" style={{ margin: "0 0 22px", fontSize: 14 }} data-testid="stock-note">{stockNote(p.stock)}</p>
       {!sold && <><p className="lab" id="sizes">Size{err && <span className="err" role="alert" style={{ display: "inline", marginLeft: 10 }}>Please choose a size</span>}</p>
         <div className={err ? "shake" : ""} style={{ display: "flex", gap: 10, flexWrap: "wrap", marginBottom: 24 }} role="group" aria-label="Size">
           {p.sizes.map((s) => <button key={s} className="size" aria-pressed={size === s} onClick={() => { setSize(s); setErr(false); }}>{s}</button>)}</div></>}
